@@ -1,0 +1,25 @@
+{
+  "name": "upadhisathi-ai",
+  "version": "2.0.0",
+  "description": "UpadhiSathi AI - MGNREGA Rural Employment Information, Wage-Delay Prediction & Voice Assistance System (HackWithAditya 2026 Phase-2)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/logic.test.js tests/e2e.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec tests/logic.test.js tests/e2e.test.js",
+    "eval:intents": "node scripts/eval-intents.js",
+    "bench": "node scripts/perf-bench.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mgnrega",
+    "voice-assistant",
+    "telugu",
+    "hindi",
+    "accessibility",
+    "hackathon"
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: upadhisathi-ai
+    runtime: node
+    plan: free
+    buildCommand: echo "No external build required"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MGNREGA_DAILY_WAGE_RATE
+        value: "300"
+      - key: MGNREGA_MAX_DAYS_PER_FY
+        value: "100"
+      - key: MGNREGA_DELAY_THRESHOLD_DAYS
+        value: "15"
+      - key: MGNREGA_COMPENSATION_RATE_PER_DAY
+        value: "0.0005"

@@ -1,0 +1,8 @@
+.env
+node_modules/
+data/db.json
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+dist/

@@ -1,0 +1,19 @@
+services:
+  upadhisathi:
+    build: .
+    container_name: upadhisathi-ai
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DATA_FILE: "/app/data/db.json"
+    volumes:
+      - upadhisathi_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  upadhisathi_data:
