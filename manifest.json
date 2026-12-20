@@ -1,0 +1,11 @@
+{
+  "name": "UpadhiSathi AI",
+  "short_name": "UpadhiSathi",
+  "description": "Multilingual rural employment (MGNREGA demo) tracker, voice assistant, delay predictor and grievance app.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f8f6",
+  "theme_color": "#0f7b3f",
+  "lang": "en",
+  "icons": []
+}

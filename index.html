@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UpadhiSathi AI</title>
+<meta name="description" content="UpadhiSathi AI: Multilingual rural employment (MGNREGA demo) tracker, voice assistant, wage-delay predictor, grievance tracking and role-based dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7b3f">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{
+  --g:#0f7b3f;--g2:#e6f4ec;--gt:#ffffff;
+  --b:#1565c0;--bt:#ffffff;
+  --bg:#f4f8f6;--c:#ffffff;--t:#16241c;--m:#4b5b52;--o:#d6e2dc;
+  --r:#c62828;--rt:#ffffff;--y:#8a5200;--ybg:#fff3cd;--yt:#5c4400;
+  --okbg:#d7f0e0;--okt:#0b5d2e;--badbg:#fde0de;--badt:#9b1c1c;--waitbg:#fff0cc;--waitt:#7a4800;--infobg:#dbeafe;--infot:#124a9c;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --g:#4cc27f;--g2:#173325;--gt:#0b1c12;
+    --b:#1565c0;--bt:#ffffff;
+    --bg:#0f1713;--c:#18231d;--t:#e8f2ec;--m:#a6bab0;--o:#2f4237;
+    --r:#ff8a80;--rt:#2b0a0a;--y:#ffb74d;--ybg:#3b2d07;--yt:#ffe08a;
+    --okbg:#163d28;--okt:#9be6b8;--badbg:#4a1919;--badt:#ffb4ae;--waitbg:#423108;--waitt:#ffd685;--infobg:#153156;--infot:#b3d4ff;
+  }
+}
+:root[data-theme=dark]{
+  --g:#4cc27f;--g2:#173325;--gt:#0b1c12;
+  --b:#1565c0;--bt:#ffffff;
+  --bg:#0f1713;--c:#18231d;--t:#e8f2ec;--m:#a6bab0;--o:#2f4237;
+  --r:#ff8a80;--rt:#2b0a0a;--y:#ffb74d;--ybg:#3b2d07;--yt:#ffe08a;
+  --okbg:#163d28;--okt:#9be6b8;--badbg:#4a1919;--badt:#ffb4ae;--waitbg:#423108;--waitt:#ffd685;--infobg:#153156;--infot:#b3d4ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--t);font:16px/1.45 system-ui,"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",sans-serif}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#app{max-width:480px;margin:0 auto;min-height:100%;padding:12px 12px 92px;overflow-x:hidden}
+h1{font-size:24px;margin:6px 0}
+h2{font-size:20px;margin:4px 0 8px}
+h3{font-size:17px;margin:6px 0}
+.card{background:var(--c);border-radius:16px;padding:13px;margin:10px 0;border:1px solid var(--o);overflow-wrap:anywhere}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 14px;font-size:17px;font-weight:700;background:var(--g);color:var(--gt);margin:8px 0;cursor:pointer;text-align:center}
+.btn.s{background:var(--g2);color:var(--g);border:1px solid var(--o)}
+.btn.d{background:var(--r);color:var(--rt)}
+.btn.sm{padding:8px 12px;font-size:14px;margin:4px 0}
+.btn.inline{display:inline-block;width:auto}
+label.fld{display:block;font-size:14px;font-weight:600;margin-top:8px;color:var(--t)}
+input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--o);background:var(--c);color:var(--t);margin:4px 0}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:88px}
+.pw-tog{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:auto;padding:6px 10px;font-size:14px;margin:0}
+.demo{background:var(--ybg);color:var(--yt);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0;border:1px solid var(--o)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.tile{background:var(--c);border:1px solid var(--o);border-radius:16px;padding:12px 6px;text-align:center;font-size:15px;font-weight:600;color:var(--t);cursor:pointer;overflow-wrap:anywhere}
+.tile span{display:block;font-size:28px;margin-bottom:2px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:var(--c);border-top:1px solid var(--o);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;min-width:0;border:0;background:none;color:var(--m);padding:7px 2px;font-size:11px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button span{display:block;font-size:21px;line-height:1.1}
+.nav .on{color:var(--g);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 0;border-bottom:1px solid var(--o)}
+.row:last-child{border-bottom:0}
+.chip{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.ok{background:var(--okbg);color:var(--okt)}
+.bad{background:var(--badbg);color:var(--badt)}
+.wait{background:var(--waitbg);color:var(--waitt)}
+.info{background:var(--infobg);color:var(--infot)}
+.mic{width:92px;height:92px;border-radius:50%;border:0;background:var(--g);color:var(--gt);font-size:40px;display:block;margin:8px auto;cursor:pointer}
+.mic.on{background:var(--r);color:var(--rt);animation:p 1s infinite}
+@keyframes p{50%{transform:scale(1.08);box-shadow:0 0 0 14px rgba(198,40,40,.22)}}
+.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:90%;overflow-wrap:anywhere}
+.u{background:var(--b);color:var(--bt);margin-left:auto}
+.a{background:var(--g2);color:var(--t)}
+.big{font-size:26px;font-weight:800;color:var(--g)}
+.small{font-size:13px;color:var(--m)}
+.err{color:var(--r);font-weight:700;font-size:14px;min-height:20px;margin:4px 0}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.top button{border:1px solid var(--o);background:var(--g2);color:var(--g);border-radius:12px;padding:7px 12px;font-size:18px;font-weight:700;cursor:pointer}
+.top h2{flex:1;margin:0;min-width:0;overflow-wrap:anywhere}
+.pill-role{font-size:12px;padding:4px 8px;border-radius:12px;background:var(--infobg);color:var(--infot);font-weight:700}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{background:var(--c);color:var(--t);border-radius:20px;padding:18px;max-width:420px;width:100%;border:1px solid var(--o)}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1f2924;color:#fff;padding:10px 14px;border-radius:12px;z-index:30;font-size:14px;max-width:92%;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.role-btn{border:2px solid var(--o);background:var(--c);color:var(--t);border-radius:12px;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer}
+.role-btn.sel{border-color:var(--g);background:var(--g2);color:var(--g)}
+.att-btns{display:flex;gap:4px}
+.att-btns button{border:1px solid var(--o);background:var(--c);color:var(--t);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700;cursor:pointer}
+.att-btns button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+</style>
+</head>
+<body>
+<main id="app" aria-label="UpadhiSathi AI"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ==================== STORAGE ====================
+const LS = {
+  g: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  s: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// ==================== ESCAPE / SANITIZE ====================
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
+// ==================== PURE-JS SHA-256 (works offline & on file://) ====================
+function sha256Hex(ascii) {
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  const max = Math.pow(2, 32), i0 = 'length';
+  let res = '', words = [], bitLen = 0, utf8 = unescape(encodeURIComponent(ascii));
+  bitLen = utf8[i0] * 8;
+  const hash = sha256Hex.h = sha256Hex.h || [];
+  const k = sha256Hex.k = sha256Hex.k || [];
+  let pc = k[i0], comp = {};
+  for (let c = 2; pc < 64; c++) {
+    if (!comp[c]) {
+      for (let i = 0; i < 313; i += c) comp[i] = c;
+      hash[pc] = (Math.pow(c, 0.5) * max) | 0;
+      k[pc++] = (Math.pow(c, 1 / 3) * max) | 0;
+    }
+  }
+  utf8 += '\x80';
+  while (utf8[i0] % 64 - 56) utf8 += '\x00';
+  for (let i = 0; i < utf8[i0]; i++) {
+    const j = utf8.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words[i0]] = (bitLen / max) | 0;
+  words[words[i0]] = bitLen;
+  const h = hash.slice(0);
+  for (let j = 0; j < words[i0];) {
+    const w = words.slice(j, j += 16), oh = h.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = h[0], e = h[4];
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i] +
+        (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h.unshift((t1 + t2) | 0); h[4] = (h[4] + t1) | 0; h.pop();
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) {
+    const b = (h[i] >> (j * 8)) & 255;
+    res += ((b < 16) ? '0' : '') + b.toString(16);
+  }
+  return res;
+}
+
+// ==================== LANGUAGES & DICTIONARY ====================
+const LANGS = [
+  ['te', 'తెలుగు', 'te-IN'], ['en', 'English', 'en-IN'], ['hi', 'हिन्दी', 'hi-IN'],
+  ['ta', 'தமிழ்', 'ta-IN'], ['kn', 'ಕನ್ನಡ', 'kn-IN'], ['ml', 'മലയാളം', 'ml-IN'],
+  ['mr', 'मराठी', 'mr-IN'], ['bn', 'বাংলা', 'bn-BD'], ['gu', 'ગુજરાતી', 'gu-IN'],
+  ['or', 'ଓଡ଼ିଆ', 'or-IN'], ['pa', 'ਪੰਜਾਬੀ', 'pa-IN'], ['ur', 'اردو', 'ur-PK']
+];
+
+const T = {
+  en: {
+    app: 'UpadhiSathi AI', wel: 'Welcome', mob: 'Mobile number (10 digits)', pw: 'Password',
+    login: 'Login', show: 'Show', hide: 'Hide',
+    demo: 'DEMO ONLY (client-side prototype). Not an official government service. Do not enter real personal data.',
+    bad: 'Wrong mobile number or password.', need: 'Enter a valid 10-digit mobile number and password.',
+    rate429: '429 Too many requests. Please wait a few seconds before trying again.',
+    deny403: '403 Forbidden: Your role cannot perform this action.',
+    fillMob: 'Use selected role mobile', lang: 'Language', pwHint: 'Demo passwords are listed in README.md (stored as SHA-256 hashes, not plaintext).',
+    home: 'Home', sched: 'Work & Demand', att: 'Attendance', days: 'Working Days', wage: 'Wages',
+    pay: 'Payment & Delay', reg: 'File Complaint', track: 'Track', ai: 'AI Voice', prof: 'Profile', set: 'Settings',
+    mate: 'Mate Panel', officer: 'Officer Panel', admin: 'Admin & Audit',
+    logout: 'Logout', back: 'Back', up: 'Upcoming work', work: 'Work', loc: 'Location', time: 'Time',
+    alloc: 'Allocated', none: 'No work has been allocated.',
+    demand: 'Demand Work', jcReg: 'Register / Update Job Card', jcSave: 'Save Job Card', jcOk: 'Job card updated.',
+    jcBad: 'Enter a valid job card ID (e.g., AP-001).', startDate: 'Start date', numDays: 'Number of days (1–14)',
+    demandBtn: 'Submit Work Demand', demandOk: 'Work demand recorded', demanded: 'Requested',
+    present: 'Present', missing: 'Missing', pending: 'Pending', total: 'Total recorded days',
+    left100: 'Days left (100-day limit)', month: 'This month', fy: 'Financial year',
+    rate: 'Notified wage rate / day', exp: 'Expected wage', calc: 'Verified payable days × wage rate',
+    pstat: 'Wage processing status', nopaid: 'Processing is NOT a bank credit. Credit is shown only when confirmed.',
+    pdate: 'Payment date', txn: 'Transaction ref', na: 'Not available', hist: 'History',
+    delayedFlag: 'DELAYED (> 15 days)', onTimeFlag: 'Within 15-day window',
+    delayPred: 'Delay Prediction & Reasons', riskHigh: 'High Delay Risk', riskMed: 'Medium Risk', riskLow: 'Low Risk',
+    mrClose: 'Muster roll closed', daysSince: 'Days elapsed', ftoStage: 'FTO Stage',
+    compTitle: 'Delay Compensation (Rule Estimate)', compFormula: 'Unpaid wage × 0.05% × delayed days',
+    compAmt: 'Estimated compensation', delayDays: 'Days beyond 15-day limit',
+    r_mr: 'Muster roll closed {d} days ago (exceeds 15-day statutory window).',
+    r_fto: 'FTO stage is "{s}"; awaiting PFMS / bank clearance.',
+    r_noack: 'No confirmed bank credit or transaction reference yet.',
+    r_ok: 'No statutory delay detected yet.',
+    cat: 'Category', desc: 'Description', autoCatMsg: 'Category auto-suggested from text/voice.',
+    submit: 'Submit', review: 'Review complaint', confirm: 'Confirm and submit', edit: 'Edit',
+    ok: 'Complaint submitted', cid: 'Complaint ID', date: 'Date', stat: 'Status',
+    note: 'Internal demo tracking only. Not an official government grievance.',
+    mic: 'Tap and speak', speak: 'Play', stop: 'Stop', clear: 'Clear', send: 'Send',
+    listening: 'Listening…', thinking: 'Thinking…', typeq: 'Or type your question',
+    unclear: 'Sorry, I did not understand. Try: "How many days left?", "When will I get paid?", or "Why is my wage delayed?"',
+    nospeech: 'Voice is not available in this browser. Please type instead.',
+    micerr: 'Microphone not allowed or no speech heard. Please type instead.',
+    hello: 'Ask about work, attendance, days left, wages, payment delay, compensation or complaints.',
+    complain: 'Complain about this', nodesc: 'Please write or speak your complaint (max 500 chars).',
+    notif: 'Notifications', vp: 'Voice assistant', autospeak: 'Read answers aloud', replayOb: 'Replay onboarding guide',
+    noNotif: 'No notifications yet.',
+    n1: 'Work allocated: Road maintenance on 22 Dec 2026',
+    n2: 'Payment delayed beyond 15 days since muster roll closure. Check Delay tab.',
+    n3: '1 attendance record is missing. You can complain.',
+    n_upd: 'Complaint {id} updated to {s}: {m}',
+    n_new: 'Complaint {id} submitted under {c}.',
+    a_work: 'Your next work is {w} on {d} at {l}, from {f} to {e}. Status: {s}.',
+    a_att: 'You have {p} present days, {m} missing and {n} pending attendance records.',
+    a_days: 'Total working days: {t}. This month: {mo}. This financial year: {fy}. Days left of 100: {left}.',
+    a_left: 'You have worked {fy} days this financial year, so {left} days are left out of the 100-day guarantee.',
+    a_wage: 'Payable days {t} × ₹{r} = expected wage ₹{x}.',
+    a_pay: 'Payment status: {s}. {flag} Days since muster roll closure: {d}. Estimated delay compensation: ₹{comp}. Not yet a confirmed bank credit.',
+    a_delay: 'Delay risk: {risk}. {reason} Estimated compensation: ₹{comp} for {dd} delayed days.',
+    a_comp: 'You have {c} complaints. Open File Complaint to raise a new one.',
+    c0: 'Attendance not recorded', c1: 'Wages not received', c2: 'Incorrect wage amount',
+    c3: 'Work not allocated', c4: 'Payment failure', c5: 'Other employment issues',
+    mic_block: 'Microphone is blocked. Allow Microphone in browser settings and reload.',
+    mic_none: 'No microphone found on this device.', mic_silent: 'No speech heard. Tap mic and try again.',
+    mic_net: 'Voice requires internet. Please type instead.', mic_https: 'Microphone requires HTTPS or localhost.',
+    q0: 'Submitted', q1: 'Forwarded', q2: 'Under Review', q3: 'Resolved', q4: 'Rejected',
+    p0: 'Pending', p1: 'Processing', p2: 'Sent for payment', p3: 'Credited', p4: 'Failed', p5: 'Not confirmed',
+    fto1: 'FTO Pending PFMS Verification',
+    wname: 'Road maintenance', vname: 'Name', wid: 'Worker ID', jc: 'Job card',
+    vil: 'Village', dist: 'District', st: 'State', roleLbl: 'Role',
+    r_worker: 'Worker', r_mate: 'Mate / Supervisor', r_officer: 'Officer', r_admin: 'Admin',
+    demo_wname: 'Ramu', demo_vil: 'Sample Village', demo_dist: 'Srikakulam', demo_st: 'Andhra Pradesh',
+    sample_c1: 'Attendance on 8 Dec not recorded (demo).',
+    sample_c2: 'No work allocated this week (demo).',
+    langFallback: 'Full translation for {l} is not yet added; English text is shown. Voice uses {lc}.',
+    saveAtt: 'Save attendance', attSaved: 'Attendance updated for {w} on {d}.',
+    officerReply: 'Officer remark', updateStatus: 'Update complaint', statusUpdated: 'Complaint updated & worker notified.',
+    importVil: 'Import Village Sample JSON', importOk: 'Imported {n} village worker records.',
+    importBad: 'Invalid JSON format.', vilTitle: 'Village MGNREGA Summary (Sample)',
+    auditTitle: 'Admin Audit Log', noAudit: 'No audit events yet.',
+    themeLbl: 'Theme', thAuto: 'Auto', thLight: 'Light', thDark: 'Dark',
+    obTitle: 'Quick Guide', obNext: 'Next', obPrev: 'Back', obSkip: 'Skip', obDone: 'Start App', obListen: 'Read Step',
+    ob1t: '1. Language & Voice', ob1b: 'Switch between Telugu, Hindi and English anytime. Tap the big mic button to ask questions aloud.',
+    ob2t: '2. Work & Attendance', ob2b: 'Save your job card, request work for dates, and track daily attendance marked by your mate.',
+    ob3t: '3. Wages & Delay Alert', ob3b: 'See expected wages (days × rate), 15-day delay warnings, FTO reasons, and delay compensation estimates.',
+    ob4t: '4. Grievances & Alerts', ob4b: 'File complaints by voice with auto-category detection, track complaint ID, and get officer updates fast.'
+  },
+  te: {
+    app: 'ఉపాధి సాథి AI', wel: 'స్వాగతం', mob: 'మొబైల్ నంబర్ (10 అంకెలు)', pw: 'పాస్‌వర్డ్',
+    login: 'లాగిన్', show: 'చూపు', hide: 'దాచు',
+    demo: 'డెమో మాత్రమే (క్లయింట్-సైడ్ ప్రోటోటైప్). ఇది అధికారిక ప్రభుత్వ సేవ కాదు. నిజమైన వ్యక్తిగత వివరాలు ఇవ్వవద్దు.',
+    bad: 'మొబైల్ నంబర్ లేదా పాస్‌వర్డ్ తప్పు.', need: 'సరైన 10 అంకెల మొబైల్ నంబర్, పాస్‌వర్డ్ ఇవ్వండి.',
+    rate429: '429 ఎక్కువ అభ్యర్థనలు. దయచేసి కొన్ని సెకన్లు ఆగి మళ్ళీ ప్రయత్నించండి.',
+    deny403: '403 అనుమతి లేదు: మీ రోల్ ఈ పని చేయలేదు.',
+    fillMob: 'ఎంచుకున్న రోల్ నంబర్ నింపు', lang: 'భాష', pwHint: 'డెమో పాస్‌వర్డ్‌లు README.md లో ఉన్నాయి (SHA-256 హ్యాష్‌లుగా భద్రపరిచాం).',
+    home: 'హోమ్', sched: 'పని & డిమాండ్', att: 'హాజరు', days: 'పని దినాలు', wage: 'వేతనాలు',
+    pay: 'చెల్లింపు & ఆలస్యం', reg: 'ఫిర్యాదు నమోదు', track: 'ట్రాక్', ai: 'AI వాయిస్', prof: 'ప్రొఫైల్', set: 'సెట్టింగ్‌లు',
+    mate: 'మేట్ ప్యానెల్', officer: 'ఆఫీసర్ ప్యానెల్', admin: 'అడ్మిన్ & ఆడిట్',
+    logout: 'లాగౌట్', back: 'వెనుకకు', up: 'రాబోయే పని', work: 'పని', loc: 'ప్రదేశం', time: 'సమయం',
+    alloc: 'కేటాయించబడింది', none: 'పని కేటాయించబడలేదు.',
+    demand: 'పని డిమాండ్ చేయండి', jcReg: 'జాబ్ కార్డ్ నమోదు / మార్చు', jcSave: 'జాబ్ కార్డ్ సేవ్ చేయండి', jcOk: 'జాబ్ కార్డ్ నవీకరించబడింది.',
+    jcBad: 'సరైన జాబ్ కార్డ్ ID ఇవ్వండి (ఉదా: AP-001).', startDate: 'ప్రారంభ తేదీ', numDays: 'రోజుల సంఖ్య (1–14)',
+    demandBtn: 'పని డిమాండ్ సమర్పించు', demandOk: 'పని డిమాండ్ నమోదైంది', demanded: 'కోరబడింది',
+    present: 'హాజరు', missing: 'నమోదు కాలేదు', pending: 'పెండింగ్', total: 'మొత్తం నమోదైన రోజులు',
+    left100: 'మిగిలిన రోజులు (100 రోజుల పరిమితి)', month: 'ఈ నెల', fy: 'ఆర్థిక సంవత్సరం',
+    rate: 'నోటిఫైడ్ రోజు వేతనం', exp: 'అంచనా వేతనం', calc: 'ధృవీకరించిన రోజులు × వేతన రేటు',
+    pstat: 'వేతన ప్రాసెసింగ్ స్థితి', nopaid: 'ప్రాసెసింగ్ అంటే బ్యాంక్ జమ కాదు. నిర్ధారణ అయ్యాకే జమ చూపబడుతుంది.',
+    pdate: 'చెల్లింపు తేదీ', txn: 'లావాదేవీ సూచిక', na: 'అందుబాటులో లేదు', hist: 'చరిత్ర',
+    delayedFlag: 'ఆలస్యం (> 15 రోజులు)', onTimeFlag: '15 రోజుల లోపు',
+    delayPred: 'ఆలస్యం అంచనా & కారణాలు', riskHigh: 'అధిక ఆలస్యం ప్రమాదం', riskMed: 'మధ్యస్థ ప్రమాదం', riskLow: 'తక్కువ ప్రమాదం',
+    mrClose: 'మస్టర్ రోల్ ముగిసిన తేదీ', daysSince: 'గడిచిన రోజులు', ftoStage: 'FTO దశ',
+    compTitle: 'ఆలస్యం పరిహారం (నియమ అంచనా)', compFormula: 'చెల్లించని వేతనం × 0.05% × ఆలస్య రోజులు',
+    compAmt: 'అంచనా పరిహారం', delayDays: '15 రోజులు దాటిన రోజులు',
+    r_mr: 'మస్టర్ రోల్ {d} రోజుల క్రితం ముగిసింది (15 రోజుల పరిమితిని దాటింది).',
+    r_fto: 'FTO దశ "{s}"; PFMS / బ్యాంక్ క్లియరెన్స్ పెండింగ్.',
+    r_noack: 'ఇంకా నిర్ధారిత బ్యాంక్ జమ లేదా లావాదేవీ సూచిక లేదు.',
+    r_ok: 'ప్రస్తుతం చట్టబద్ధమైన ఆలస్యం కనిపించలేదు.',
+    cat: 'వర్గం', desc: 'వివరణ', autoCatMsg: 'మాట/టెక్స్ట్ ఆధారంగా వర్గం ఆటోగా సూచించబడింది.',
+    submit: 'సమర్పించు', review: 'ఫిర్యాదు సమీక్ష', confirm: 'నిర్ధారించి సమర్పించు', edit: 'సవరించు',
+    ok: 'ఫిర్యాదు సమర్పించబడింది', cid: 'ఫిర్యాదు ID', date: 'తేదీ', stat: 'స్థితి',
+    note: 'ఇది అంతర్గత డెమో ట్రాకింగ్ మాత్రమే. అధికారిక ప్రభుత్వ ఫిర్యాదు కాదు.',
+    mic: 'నొక్కి మాట్లాడండి', speak: 'వినండి', stop: 'ఆపు', clear: 'తొలగించు', send: 'పంపు',
+    listening: 'వింటున్నాను…', thinking: 'ఆలోచిస్తున్నాను…', typeq: 'లేదా మీ ప్రశ్న టైప్ చేయండి',
+    unclear: 'క్షమించండి, అర్థం కాలేదు. ఉదా: "ఇంకా ఎన్ని రోజులు మిగిలాయి?", "డబ్బులు ఎప్పుడు జమ అవుతాయి?"',
+    nospeech: 'ఈ బ్రౌజర్‌లో వాయిస్ అందుబాటులో లేదు. దయచేసి టైప్ చేయండి.',
+    micerr: 'మైక్రోఫోన్ అనుమతి లేదు లేదా మాట వినబడలేదు. దయచేసి టైప్ చేయండి.',
+    hello: 'పని, హాజరు, మిగిలిన రోజులు, వేతనం, చెల్లింపు ఆలస్యం, పరిహారం, ఫిర్యాదుల గురించి అడగండి.',
+    complain: 'దీనిపై ఫిర్యాదు', nodesc: 'దయచేసి ఫిర్యాదు రాయండి లేదా చెప్పండి (గరిష్టంగా 500 అక్షరాలు).',
+    notif: 'నోటిఫికేషన్లు', vp: 'వాయిస్ సహాయకుడు', autospeak: 'సమాధానాలు చదివి వినిపించు', replayOb: 'గైడ్ మళ్ళీ చూడండి',
+    noNotif: 'నోటిఫికేషన్లు లేవు.',
+    n1: 'పని కేటాయింపు: 22 డిసెంబర్ 2026న రోడ్డు నిర్వహణ',
+    n2: 'మస్టర్ రోల్ ముగిసిన తర్వాత 15 రోజులు దాటింది. ఆలస్యం ట్యాబ్ చూడండి.',
+    n3: '1 హాజరు నమోదు కాలేదు. మీరు ఫిర్యాదు చేయవచ్చు.',
+    n_upd: 'ఫిర్యాదు {id} స్థితి {s} కు మారింది: {m}',
+    n_new: 'ఫిర్యాదు {id} ({c}) నమోదైంది.',
+    a_work: 'మీ తదుపరి పని {d} న {l} లో {w}, {f} నుండి {e} వరకు. స్థితి: {s}.',
+    a_att: 'మీకు {p} హాజరు రోజులు, {m} నమోదు కాని, {n} పెండింగ్ రికార్డులు ఉన్నాయి.',
+    a_days: 'మొత్తం పని దినాలు: {t}. ఈ నెల: {mo}. ఆర్థిక సంవత్సరం: {fy}. 100 రోజుల్లో మిగిలినవి: {left}.',
+    a_left: 'ఈ ఆర్థిక సంవత్సరంలో మీరు {fy} రోజులు పని చేశారు. 100 రోజుల హామీలో ఇంకా {left} రోజులు మిగిలాయి.',
+    a_wage: 'చెల్లించదగిన రోజులు {t} × ₹{r} = అంచనా వేతనం ₹{x}.',
+    a_pay: 'చెల్లింపు స్థితి: {s}. {flag} మస్టర్ రోల్ ముగిసి {d} రోజులైంది. అంచనా ఆలస్య పరిహారం: ₹{comp}. ఇంకా బ్యాంక్‌లో నిర్ధారణ కాలేదు.',
+    a_delay: 'ఆలస్యం ప్రమాదం: {risk}. {reason} {dd} ఆలస్య రోజులకు అంచనా పరిహారం: ₹{comp}.',
+    a_comp: 'మీకు {c} ఫిర్యాదులు ఉన్నాయి. కొత్తది నమోదు చేయడానికి ఫిర్యాదు నమోదు తెరవండి.',
+    c0: 'హాజరు నమోదు కాలేదు', c1: 'వేతనం అందలేదు', c2: 'వేతన మొత్తం తప్పు',
+    c3: 'పని కేటాయించలేదు', c4: 'చెల్లింపు విఫలం', c5: 'ఇతర ఉపాధి సమస్యలు',
+    mic_block: 'మైక్రోఫోన్ నిరోధించబడింది. అనుమతించి మళ్ళీ లోడ్ చేయండి.',
+    mic_none: 'ఈ పరికరంలో మైక్రోఫోన్ కనబడలేదు.', mic_silent: 'ఏమీ వినబడలేదు. మళ్ళీ మాట్లాడండి.',
+    mic_net: 'వాయిస్‌కు ఇంటర్నెట్ కావాలి. దయచేసి టైప్ చేయండి.', mic_https: 'మైక్రోఫోన్ HTTPS లో మాత్రమే పనిచేస్తుంది.',
+    q0: 'సమర్పించబడింది', q1: 'ఫార్వర్డ్ చేయబడింది', q2: 'సమీక్షలో ఉంది', q3: 'పరిష్కరించబడింది', q4: 'తిరస్కరించబడింది',
+    p0: 'పెండింగ్', p1: 'ప్రాసెసింగ్', p2: 'చెల్లింపుకు పంపబడింది', p3: 'జమ అయింది', p4: 'విఫలమైంది', p5: 'నిర్ధారణ కాలేదు',
+    fto1: 'FTO PFMS నిర్ధారణ పెండింగ్‌లో ఉంది',
+    wname: 'రోడ్డు నిర్వహణ', vname: 'పేరు', wid: 'వర్కర్ ID', jc: 'జాబ్ కార్డ్',
+    vil: 'గ్రామం', dist: 'జిల్లా', st: 'రాష్ట్రం', roleLbl: 'రోల్',
+    r_worker: 'కార్మికుడు', r_mate: 'మేట్ / సూపర్‌వైజర్', r_officer: 'అధికారి', r_admin: 'అడ్మిన్',
+    demo_wname: 'రాము', demo_vil: 'నమూనా గ్రామం', demo_dist: 'శ్రీకాకుళం', demo_st: 'ఆంధ్రప్రదేశ్',
+    sample_c1: 'డిసెంబర్ 8 హాజరు నమోదు కాలేదు (డెమో).',
+    sample_c2: 'ఈ వారం పని కేటాయించబడలేదు (డెమో).',
+    langFallback: '{l} పూర్తి అనువాదం ఇంకా జోడించబడలేదు; ఇంగ్లీష్ చూపబడుతోంది. వాయిస్: {lc}.',
+    saveAtt: 'హాజరు సేవ్ చేయి', attSaved: '{w} కోసం {d} హాజరు నవీకరించబడింది.',
+    officerReply: 'అధికారి వ్యాఖ్య', updateStatus: 'ఫిర్యాదు అప్‌డేట్', statusUpdated: 'ఫిర్యాదు అప్‌డేట్ అయింది, కార్మికుడికి సమాచారం పంపబడింది.',
+    importVil: 'గ్రామ నమూనా JSON దిగుమతి', importOk: '{n} గ్రామ కార్మికుల రికార్డులు దిగుమతి అయ్యాయి.',
+    importBad: 'చెల్లని JSON ఫార్మాట్.', vilTitle: 'గ్రామ MGNREGA సారాంశం (నమూనా)',
+    auditTitle: 'అడ్మిన్ ఆడిట్ లాగ్', noAudit: 'ఆడిట్ రికార్డులు లేవు.',
+    themeLbl: 'థీమ్', thAuto: 'ఆటో', thLight: 'లైట్', thDark: 'డార్క్',
+    obTitle: 'చిన్న గైడ్', obNext: 'తదుపరి', obPrev: 'వెనుకకు', obSkip: 'దాటవేయి', obDone: 'ప్రారంభించు', obListen: 'చదివి వినిపించు',
+    ob1t: '1. భాష & వాయిస్', ob1b: 'తెలుగు, హిందీ, ఇంగ్లీష్ మధ్య ఎప్పుడైనా మార్చుకోండి. మైక్ నొక్కి మీ ప్రశ్న అడగండి.',
+    ob2t: '2. పని & హాజరు', ob2b: 'జాబ్ కార్డ్ నమోదు చేసి, తేదీల వారీగా పని డిమాండ్ చేయండి, మేట్ వేసిన హాజరు చూడండి.',
+    ob3t: '3. వేతనం & ఆలస్యం', ob3b: 'వేతనం లెక్క, 15 రోజుల ఆలస్య హెచ్చరిక, FTO కారణాలు, పరిహారం అంచనా చూడండి.',
+    ob4t: '4. ఫిర్యాదులు & అలర్ట్‌లు', ob4b: 'మాట్లాడి ఫిర్యాదు నమోదు చేయండి (ఆటో వర్గం), ID ట్రాక్ చేయండి, ఆఫీసర్ సమాధానాలు పొందండి.'
+  },
+  hi: {
+    app: 'उपाधि साथी AI', wel: 'स्वागत है', mob: 'मोबाइल नंबर (10 अंक)', pw: 'पासवर्ड',
+    login: 'लॉगिन', show: 'दिखाएँ', hide: 'छुपाएँ',
+    demo: 'केवल डेमो (क्लाइंट-साइड प्रोटोटाइप)। यह आधिकारिक सरकारी सेवा नहीं है। असली व्यक्तिगत डेटा न डालें।',
+    bad: 'मोबाइल नंबर या पासवर्ड गलत है।', need: 'सही 10 अंकों का मोबाइल नंबर और पासवर्ड दर्ज करें।',
+    rate429: '429 बहुत अधिक अनुरोध। कृपया कुछ सेकंड रुककर फिर प्रयास करें।',
+    deny403: '403 अनुमति नहीं: आपकी भूमिका यह कार्य नहीं कर सकती।',
+    fillMob: 'चयनित रोल नंबर भरें', lang: 'भाषा', pwHint: 'डेमो पासवर्ड README.md में हैं (SHA-256 हैश के रूप में संग्रहित)।',
+    home: 'होम', sched: 'काम व मांग', att: 'उपस्थिति', days: 'कार्य दिवस', wage: 'मजदूरी',
+    pay: 'भुगतान व देरी', reg: 'शिकायत दर्ज', track: 'ट्रैक', ai: 'AI वॉइस', prof: 'प्रोफाइल', set: 'सेटिंग्स',
+    mate: 'मेट पैनल', officer: 'अधिकारी पैनल', admin: 'एडमिन व ऑडिट',
+    logout: 'लॉगआउट', back: 'वापस', up: 'आगामी काम', work: 'काम', loc: 'स्थान', time: 'समय',
+    alloc: 'आवंटित', none: 'कोई काम आवंटित नहीं है।',
+    demand: 'काम की मांग करें', jcReg: 'जॉब कार्ड दर्ज / बदलें', jcSave: 'जॉब कार्ड सहेजें', jcOk: 'जॉब कार्ड अपडेट हुआ।',
+    jcBad: 'सही जॉब कार्ड ID डालें (उदा: AP-001)।', startDate: 'शुरू तारीख', numDays: 'दिनों की संख्या (1–14)',
+    demandBtn: 'काम की मांग भेजें', demandOk: 'काम की मांग दर्ज हुई', demanded: 'मांगा गया',
+    present: 'उपस्थित', missing: 'दर्ज नहीं', pending: 'लंबित', total: 'कुल दर्ज दिन',
+    left100: 'बचे हुए दिन (100 दिन सीमा)', month: 'इस महीने', fy: 'वित्तीय वर्ष',
+    rate: 'निर्धारित प्रतिदिन दर', exp: 'अपेक्षित मजदूरी', calc: 'सत्यापित दिन × मजदूरी दर',
+    pstat: 'मजदूरी प्रक्रिया स्थिति', nopaid: 'प्रक्रिया का मतलब बैंक में जमा नहीं है। पुष्टि होने पर ही जमा दिखेगा।',
+    pdate: 'भुगतान तिथि', txn: 'लेन-देन संदर्भ', na: 'उपलब्ध नहीं', hist: 'इतिहास',
+    delayedFlag: 'देरी (> 15 दिन)', onTimeFlag: '15 दिन की सीमा में',
+    delayPred: 'देरी अनुमान व कारण', riskHigh: 'उच्च देरी जोखिम', riskMed: 'मध्यम जोखिम', riskLow: 'कम जोखिम',
+    mrClose: 'मस्टर रोल बंद तिथि', daysSince: 'बीते दिन', ftoStage: 'FTO चरण',
+    compTitle: 'देरी मुआवजा (नियम अनुमान)', compFormula: 'बकाया मजदूरी × 0.05% × देरी के दिन',
+    compAmt: 'अनुमानित मुआवजा', delayDays: '15 दिन से अधिक दिन',
+    r_mr: 'मस्टर रोल {d} दिन पहले बंद हुआ (15 दिन की सीमा पार)।',
+    r_fto: 'FTO चरण "{s}"; PFMS / बैंक पुष्टि लंबित।',
+    r_noack: 'अभी कोई पुष्ट बैंक जमा या संदर्भ संख्या नहीं है।',
+    r_ok: 'अभी कोई वैधानिक देरी नहीं पाई गई।',
+    cat: 'श्रेणी', desc: 'विवरण', autoCatMsg: 'टेक्स्ट/आवाज़ से श्रेणी स्वतः सुझाई गई।',
+    submit: 'जमा करें', review: 'शिकायत की समीक्षा', confirm: 'पुष्टि करें और जमा करें', edit: 'बदलें',
+    ok: 'शिकायत जमा हो गई', cid: 'शिकायत ID', date: 'तारीख', stat: 'स्थिति',
+    note: 'यह केवल आंतरिक डेमो ट्रैकिंग है। आधिकारिक सरकारी शिकायत नहीं।',
+    mic: 'दबाकर बोलें', speak: 'सुनें', stop: 'रोकें', clear: 'साफ़ करें', send: 'भेजें',
+    listening: 'सुन रहा हूँ…', thinking: 'सोच रहा हूँ…', typeq: 'या अपना प्रश्न लिखें',
+    unclear: 'क्षमा करें, समझ नहीं आया। जैसे पूछें: "कितने दिन बाकी हैं?", "पैसा कब मिलेगा?"',
+    nospeech: 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। कृपया लिखें।',
+    micerr: 'माइक्रोफ़ोन की अनुमति नहीं या आवाज़ नहीं सुनी। कृपया लिखें।',
+    hello: 'काम, उपस्थिति, बचे दिन, मजदूरी, भुगतान देरी, मुआवजा या शिकायत के बारे में पूछें।',
+    complain: 'इस पर शिकायत', nodesc: 'कृपया शिकायत लिखें या बोलें (अधिकतम 500 अक्षर)।',
+    notif: 'सूचनाएँ', vp: 'वॉइस सहायक', autospeak: 'जवाब बोलकर सुनाएँ', replayOb: 'गाइड फिर देखें',
+    noNotif: 'कोई सूचना नहीं है।',
+    n1: 'काम आवंटित: 22 दिसंबर 2026 को सड़क रखरखाव',
+    n2: 'मस्टर रोल बंद हुए 15 दिन से अधिक हो गए। देरी टैब देखें।',
+    n3: '1 उपस्थिति दर्ज नहीं है। आप शिकायत कर सकते हैं।',
+    n_upd: 'शिकायत {id} की स्थिति {s} हुई: {m}',
+    n_new: 'शिकायत {id} ({c}) दर्ज की गई।',
+    a_work: 'आपका अगला काम {d} को {l} में {w} है, {f} से {e} तक। स्थिति: {s}।',
+    a_att: 'आपके {p} उपस्थित दिन, {m} दर्ज नहीं और {n} लंबित रिकॉर्ड हैं।',
+    a_days: 'कुल कार्य दिवस: {t}। इस महीने: {mo}। वित्तीय वर्ष: {fy}। 100 में से बाकी दिन: {left}।',
+    a_left: 'इस वित्तीय वर्ष में आपने {fy} दिन काम किया है। 100 दिन की गारंटी में {left} दिन बाकी हैं।',
+    a_wage: 'देय दिन {t} × ₹{r} = अपेक्षित मजदूरी ₹{x}।',
+    a_pay: 'भुगतान स्थिति: {s}। {flag} मस्टर रोल बंद हुए {d} दिन हुए। अनुमानित मुआवजा: ₹{comp}। अभी बैंक में पुष्टि नहीं।',
+    a_delay: 'देरी जोखिम: {risk}। {reason} {dd} देरी दिनों के लिए अनुमानित मुआवजा: ₹{comp}।',
+    a_comp: 'आपकी {c} शिकायतें हैं। नई दर्ज करने के लिए शिकायत दर्ज खोलें।',
+    c0: 'उपस्थिति दर्ज नहीं', c1: 'मजदूरी नहीं मिली', c2: 'मजदूरी राशि गलत',
+    c3: 'काम आवंटित नहीं', c4: 'भुगतान विफल', c5: 'अन्य रोजगार समस्याएँ',
+    mic_block: 'माइक्रोफ़ोन ब्लॉक है। अनुमति दें और रीलोड करें।',
+    mic_none: 'इस डिवाइस में माइक्रोफ़ोन नहीं मिला।', mic_silent: 'कुछ सुनाई नहीं दिया। फिर बोलें।',
+    mic_net: 'आवाज़ के लिए इंटरनेट चाहिए। कृपया लिखें।', mic_https: 'माइक्रोफ़ोन केवल HTTPS पर चलता है।',
+    q0: 'जमा किया', q1: 'आगे भेजा', q2: 'समीक्षाधीन', q3: 'सुलझाया गया', q4: 'अस्वीकृत',
+    p0: 'लंबित', p1: 'प्रक्रिया में', p2: 'भुगतान के लिए भेजा', p3: 'जमा हुआ', p4: 'विफल', p5: 'पुष्टि नहीं',
+    fto1: 'FTO PFMS सत्यापन लंबित है',
+    wname: 'सड़क रखरखाव', vname: 'नाम', wid: 'वर्कर ID', jc: 'जॉब कार्ड',
+    vil: 'गाँव', dist: 'जिला', st: 'राज्य', roleLbl: 'भूमिका',
+    r_worker: 'श्रमिक', r_mate: 'मेट / सुपरवाइजर', r_officer: 'अधिकारी', r_admin: 'एडमिन',
+    demo_wname: 'रामू', demo_vil: 'नमूना गाँव', demo_dist: 'श्रीकाकुलम', demo_st: 'आंध्र प्रदेश',
+    sample_c1: '8 दिसंबर की उपस्थिति दर्ज नहीं (डेमो)।',
+    sample_c2: 'इस सप्ताह कोई काम आवंटित नहीं (डेमो)।',
+    langFallback: '{l} का पूरा अनुवाद अभी नहीं जोड़ा गया; अंग्रेज़ी दिख रही है। वॉइस: {lc}।',
+    saveAtt: 'उपस्थिति सहेजें', attSaved: '{w} की {d} उपस्थिति अपडेट हुई।',
+    officerReply: 'अधिकारी टिप्पणी', updateStatus: 'शिकायत अपडेट', statusUpdated: 'शिकायत अपडेट हुई और श्रमिक को सूचित किया गया।',
+    importVil: 'गाँव नमूना JSON आयात करें', importOk: '{n} ग्रामीण श्रमिक रिकॉर्ड आयात हुए।',
+    importBad: 'अमान्य JSON प्रारूप।', vilTitle: 'गाँव MGNREGA सारांश (नमूना)',
+    auditTitle: 'एडमिन ऑडिट लॉग', noAudit: 'अभी कोई ऑडिट लॉग नहीं है।',
+    themeLbl: 'थीम', thAuto: 'ऑटो', thLight: 'लाइट', thDark: 'डार्क',
+    obTitle: 'त्वरित गाइड', obNext: 'आगे', obPrev: 'पीछे', obSkip: 'छोड़ें', obDone: 'शुरू करें', obListen: 'सुनें',
+    ob1t: '1. भाषा व वॉइस', ob1b: 'तेलुगु, हिंदी और अंग्रेज़ी कभी भी बदलें। माइक दबाकर प्रश्न बोलें।',
+    ob2t: '2. काम व उपस्थिति', ob2b: 'जॉब कार्ड सहेजें, काम की मांग करें और मेट द्वारा दर्ज उपस्थिति देखें।',
+    ob3t: '3. मजदूरी व देरी अलर्ट', ob3b: 'मजदूरी, 15 दिन देरी चेतावनी, FTO कारण और मुआवजा अनुमान देखें।',
+    ob4t: '4. शिकायत व अलर्ट', ob4b: 'आवाज़ से शिकायत दर्ज करें (स्वतः श्रेणी), ID ट्रैक करें और अधिकारी अपडेट पाएँ।'
+  }
+};
+
+// ==================== STATE & DEMO DATA ====================
+let lang = LS.g('us_lang', 'en');
+let theme = LS.g('us_theme', 'auto');
+let session = LS.g('us_session', null); // { role, mobile, name }
+let screen = session ? 'home' : 'login';
+let selRole = 'worker';
+let obStep = LS.g('us_ob_done', false) ? -1 : 0;
+
+const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] == null ? '' : o[k]));
+const LC = () => (LANGS.find((l) => l[0] === lang) || LANGS[1])[2];
+const LNAME = () => (LANGS.find((l) => l[0] === lang) || LANGS[1])[1];
+
+// Salted SHA-256 hashes (no plaintext passwords stored in client code)
+const DEMO_SALT = 'upadhisathi-demo-v2:';
+const ACCOUNTS = [
+  { role: 'worker',  mobile: '9876543210', nameKey: 'demo_wname', hash: '887b4a4a1f940015eb693b32cd048253a02c588a42a796886c2645d8f36e48db' },
+  { role: 'mate',    mobile: '9876543211', nameKey: 'r_mate',     hash: 'ecca1b0a5ed3a27e543b705d865362b0daa3d2e08dfa2982288f14c7890bbe0b' },
+  { role: 'officer', mobile: '9876543212', nameKey: 'r_officer',  hash: '173dabf5e265a08e94e3fe5903b4a0eaec99cd605d15ba2a9b4a3d9902ef0388' },
+  { role: 'admin',   mobile: '9876543213', nameKey: 'r_admin',    hash: 'e5d451537d572ac32152e1ceee2a9057cf001a58d010ad00e3b927cb98e68268' }
+];
+
+const RATE = 300;
+const GUARANTEE_DAYS = 100;
+const WORK = { date: '2026-12-22', from: '8:00 AM', to: '5:00 PM', alloc: true };
+const DEFAULT_PROFILE = { id: 'W001', card: 'AP-001', mobile: '9876543210' };
+const DEFAULT_ATT = [
+  ['2026-11-24', 'P'], ['2026-11-25', 'P'], ['2026-11-26', 'P'], ['2026-11-27', 'P'], ['2026-11-28', 'P'],
+  ['2026-12-01', 'P'], ['2026-12-02', 'P'], ['2026-12-03', 'P'], ['2026-12-03', 'P'], ['2026-12-04', 'P'],
+  ['2026-12-05', 'P'], ['2026-12-08', 'M'], ['2026-12-09', 'N']
+];
+const DEFAULT_VILLAGE = [
+  { id: 'W001', card: 'AP-001', name: 'Ramu', days: 10, mrClosed: '2026-12-01', status: 'p1', ftoStage: 'fto1' },
+  { id: 'W002', card: 'AP-002', name: 'Lakshmi', days: 14, mrClosed: '2026-12-03', status: 'p2', ftoStage: 'fto1' },
+  { id: 'W003', card: 'AP-003', name: 'Venkat', days: 8, mrClosed: '2026-12-12', status: 'p1', ftoStage: 'fto1' },
+  { id: 'W004', card: 'AP-004', name: 'Sita', days: 12, mrClosed: '2026-11-28', status: 'p3', ftoStage: '' },
+  { id: 'W005', card: 'AP-005', name: 'Raju', days: 6, mrClosed: '2026-12-02', status: 'p4', ftoStage: 'fto1' }
+];
+const PAY_META = { status: 'p1', mrClosed: '2026-12-01', ftoStage: 'fto1', date: null, txn: null };
+
+const getProfile = () => LS.g('us_prof', DEFAULT_PROFILE);
+const getAtt = () => LS.g('us_att', DEFAULT_ATT);
+const getDemands = () => LS.g('us_demands', []);
+const getVillage = () => LS.g('us_vil', DEFAULT_VILLAGE);
+const getNotifs = () => LS.g('us_notifs', []);
+const getAudit = () => LS.g('us_audit', []);
+const getComps = () => LS.g('us_comps', [
+  { id: 'UC-1001', cat: 0, txtKey: 'sample_c1', txt: '', date: '2026-12-10', remark: '', h: [['q0', '2026-12-10'], ['q1', '2026-12-12']] },
+  { id: 'UC-1002', cat: 3, txtKey: 'sample_c2', txt: '', date: '2026-12-15', remark: '', h: [['q0', '2026-12-15']] }
+]);
+
+const compText = (r) => r.txt || t(r.txtKey || 'na');
+
+// ==================== RATE LIMITING (client demo 429) & AUDIT ====================
+const rlBuckets = {};
+function rateLimit(key, maxHits, winMs) {
+  const now = Date.now();
+  const list = (rlBuckets[key] || []).filter((ts) => now - ts < winMs);
+  if (list.length >= maxHits) {
+    rlBuckets[key] = list;
+    logAudit(session ? session.role : 'guest', key + ':429', 'RATE_LIMITED');
+    toast(t('rate429'));
+    return false;
+  }
+  list.push(now);
+  rlBuckets[key] = list;
+  return true;
+}
+
+function logAudit(actorRole, action, status) {
+  const logs = getAudit();
+  logs.unshift({
+    user: session ? session.mobile : 'anonymous',
+    role: actorRole || 'guest',
+    action,
+    status: status || 'OK',
+    time: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  });
+  LS.s('us_audit', logs.slice(0, 100));
+}
+
+function requireRole(allowed, actionName) {
+  if (!session || !allowed.includes(session.role)) {
+    logAudit(session ? session.role : 'guest', actionName, '403_FORBIDDEN');
+    toast(t('deny403'));
+    return false;
+  }
+  return true;
+}
+
+function pushNotif(text) {
+  const list = getNotifs();
+  list.unshift({ x: text, d: new Date().toISOString().slice(0, 16).replace('T', ' ') });
+  LS.s('us_notifs', list.slice(0, 20));
+}
+
+// ==================== CORE DOMAIN LOGIC (R1 & R2) ====================
+const uniq = () => {
+  const m = {};
+  getAtt().forEach(([d, s]) => { if (!m[d] || s === 'P') m[d] = s; });
+  return Object.entries(m).sort((a, b) => b[0].localeCompare(a[0]));
+};
+
+function currentMonthAndFY() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const mo = String(now.getMonth() + 1).padStart(2, '0');
+  const fyStart = now.getMonth() >= 3 ? `${y}-04-01` : `${y - 1}-04-01`;
+  const fyEnd = now.getMonth() >= 3 ? `${y + 1}-03-31` : `${y}-03-31`;
+  return { ym: `${y}-${mo}`, fyStart, fyEnd };
+}
+
+const cnt = () => {
+  const u = uniq();
+  const P = u.filter((x) => x[1] === 'P');
+  const { ym, fyStart, fyEnd } = currentMonthAndFY();
+  const fyDays = P.filter((x) => x[0] >= fyStart && x[0] <= fyEnd).length;
+  return {
+    p: P.length,
+    m: u.filter((x) => x[1] === 'M').length,
+    n: u.filter((x) => x[1] === 'N').length,
+    mo: P.filter((x) => x[0].startsWith(ym)).length,
+    fy: fyDays,
+    left: Math.max(0, GUARANTEE_DAYS - fyDays)
+  };
+};
+
+// Delay prediction from muster roll closure & FTO stage + MGNREGA 0.05%/day compensation
+function predictDelay(payableAmt, meta) {
+  const pm = meta || PAY_META;
+  const closed = new Date(pm.mrClosed + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const elapsed = Math.max(0, Math.floor((today - closed) / 86400000));
+  const isCredited = pm.status === 'p3';
+  const delayDays = isCredited ? 0 : Math.max(0, elapsed - 15);
+  const delayed = delayDays > 0;
+  const compensation = delayed ? +(payableAmt * 0.0005 * delayDays).toFixed(2) : 0;
+
+  let risk = 'low';
+  if (!isCredited && (delayDays > 0 || pm.status === 'p4')) risk = 'high';
+  else if (!isCredited && elapsed >= 10) risk = 'med';
+
+  const reasons = [];
+  if (delayDays > 0) reasons.push(fill(t('r_mr'), { d: elapsed }));
+  if (!isCredited && pm.ftoStage) reasons.push(fill(t('r_fto'), { s: t(pm.ftoStage) }));
+  if (!isCredited && !pm.txn) reasons.push(t('r_noack'));
+  if (reasons.length === 0) reasons.push(t('r_ok'));
+
+  return { elapsed, delayDays, delayed, compensation, risk, reasons };
+}
+
+// ==================== WEIGHTED MULTILINGUAL INTENT CLASSIFIER (R2.2) ====================
+const INTENT_RULES = [
+  ['days_left', [
+    [/days?.*(left|remain|balance|available)|(left|remain|balance).*days?/i, 10],
+    [/(మిగిల|బ్యాలెన్స్|బాకీ|ఇంకా\s*ఎన్ని\s*రోజుల)/, 10],
+    [/(बाकी|बचे|शेष).*दिन|दिन.*(बाकी|बचे|शेष)/, 10],
+    [/(remaining|balance).*(100|entitle)/i, 10],
+    [/(enni|entha)\s*rojulu\s*(migil|balance)|(migil|balance).*rojulu/i, 10],
+    [/(kitne|kitna)\s*din\s*(bache|baki|baaki|shesh)/i, 10],
+    [/100\s*days|hundred\s*days|వంద\s*రోజు|सौ\s*दिन/i, 9]
+  ]],
+  ['delay', [
+    [/\b(delay|delayed|late|overdue|compensation|penalty|fto|muster)\b/i, 5],
+    [/(ఆలస్యం|జాప్యం|నష్టపరిహారం|పరిహారం|ఎఫ్‌టిఓ|మస్టర్)/, 5],
+    [/(देरी|विलंब|मुआवजा|एफटीओ|मस्टर)/, 5],
+    [/\b(muavza|muawza|deri)\b/i, 5]
+  ]],
+  ['complaint', [
+    [/\b(complain|complaint|complaints|grievance|grievances|dispute|report)\b/i, 10],
+    [/(ఫిర్యాద|కంప్లయింట్|కంప్లైంట్|సమస్య)/, 10],
+    [/(शिकायत|फ़रियाद|फरियाद|समस्या)/, 10],
+    [/\b(firyad|faryad|shikayat)\b/i, 10]
+  ]],
+  ['payment', [
+    [/\b(when.*paid|will\s*i\s*get\s*paid|when.*payment)\b/i, 7],
+    [/\b(paid|pay|payment|payments|credit|credited|bank|txn|transaction|utr)\b/i, 5],
+    [/(చెల్లింప|పేమెంట్|జమ|బ్యాంక్|బ్యాంకు)/, 5],
+    [/(भुगतान|जमा|बैंक|पेमेंट)/, 5],
+    [/\b(paisa|paise)\s*(kab|aayega|mila|aaya|status|bank)/i, 6],
+    [/(dabbulu|payment)\s*(eppudu|vasta|vastun)/i, 6],
+    [/\b(kab\s*aayega|eppudu\s*vastundi)\b/i, 5]
+  ]],
+  ['wage', [
+    [/\b(wage|wages|salary|amount|money|earn|earnings|rate|rs|rupee|rupees)\b/i, 4],
+    [/(వేతన|కూలి|జీతం|డబ్బు|రేటు)/, 4],
+    [/(मजदूरी|वेतन|पैसा|पैसे|राशि|दर)/, 4],
+    [/\b(coolie|kooli|kuli|vetanam|jeetham|majdoori|mazdoori|paisa|paise)\b/i, 4]
+  ]],
+  ['attendance', [
+    [/\b(attend|attendance|present|absent|missing|marked|hajiri|haziri|haajari)\b/i, 10],
+    [/(హాజర|ఆబ్సెంట్|గైర్హాజర|నమోదు\s*కాలేదు|ఉపస్థితి)/, 10],
+    [/(उपस्थिति|हाज़िरी|हाजिरी|उपस्थित|अनुपस्थित|गैरहाजिर)/, 10]
+  ]],
+  ['days', [
+    [/\b(how\s*many\s*days|working\s*days|total\s*days|days\s*worked)\b/i, 5],
+    [/(ఎన్ని\s*రోజులు|మొత్తం\s*రోజులు|పని\s*దినాలు)/, 5],
+    [/(कितने\s*दिन|कुल\s*दिन|कार्य\s*दिवस)/, 5],
+    [/\b(kitne\s*din|enni\s*rojulu)\b/i, 5],
+    [/\b(days|day|din|rojulu)\b/i, 2],
+    [/\bhow\s*many\b/i, 1]
+  ]],
+  ['work', [
+    [/\b(work|schedule|allocated|allocation|site|location|shift|next\s*work)\b/i, 4],
+    [/(పని|షెడ్యూల్|కేటాయింప|రాబోయే\s*పని|ఉపాధి)/, 4],
+    [/(काम|रोजगार|रोज़गार|कार्य|कार्यक्रम|आवंटन)/, 4],
+    [/\b(pani|eppudu|kaam|rozgar|rojgar)\b/i, 4],
+    [/\bwhen\b/i, 1]
+  ]]
+];
+
+function classifyIntent(q) {
+  const ql = String(q || '').toLowerCase();
+  let best = 'unclear', bestScore = 0;
+  for (const [intent, rules] of INTENT_RULES) {
+    let score = 0;
+    for (const [re, w] of rules) {
+      if (re.test(ql)) score += w;
+    }
+    if (score > bestScore) { bestScore = score; best = intent; }
+  }
+  return best;
+}
+
+function autoCategorize(txt) {
+  const s = String(txt || '').toLowerCase();
+  if (/attend|absent|missing|హాజర|ఆబ్సెంట్|उपस्थिति|हाजिरी|दर्ज नहीं/.test(s)) return 0;
+  if (/not received|unpaid|no money|రాలేదు|అందలేదు|नहीं मिल|बकाया/.test(s)) return 1;
+  if (/wrong|less|incorrect|తప్పు|తక్కువ|गलत|कम राशि/.test(s)) return 2;
+  if (/no work|not allocated|కేటాయించ|పని లేదు|काम नहीं|आवंटित नहीं/.test(s)) return 3;
+  if (/fail|reject|bounce|విఫల|विफल/.test(s)) return 4;
+  return 5;
+}
+
+function answer(q) {
+  const c = cnt();
+  const payable = c.p * RATE;
+  const dp = predictDelay(payable, PAY_META);
+  const intent = classifyIntent(q);
+  if (intent === 'days_left') return fill(t('a_left'), { fy: c.fy, left: c.left });
+  if (intent === 'delay') {
+    const rKey = dp.risk === 'high' ? 'riskHigh' : dp.risk === 'med' ? 'riskMed' : 'riskLow';
+    return fill(t('a_delay'), { risk: t(rKey), reason: dp.reasons[0], dd: dp.delayDays, comp: dp.compensation });
+  }
+  if (intent === 'complaint') return fill(t('a_comp'), { c: getComps().length });
+  if (intent === 'payment') {
+    return fill(t('a_pay'), {
+      s: t(PAY_META.status),
+      flag: dp.delayed ? t('delayedFlag') + '.' : t('onTimeFlag') + '.',
+      d: dp.elapsed,
+      comp: dp.compensation
+    });
+  }
+  if (intent === 'wage') return fill(t('a_wage'), { t: c.p, r: RATE, x: payable });
+  if (intent === 'days') return fill(t('a_days'), { t: c.p, mo: c.mo, fy: c.fy, left: c.left });
+  if (intent === 'attendance') return fill(t('a_att'), { p: c.p, m: c.m, n: c.n });
+  if (intent === 'work') {
+    return WORK.alloc
+      ? fill(t('a_work'), { w: t('wname'), d: fmt(WORK.date), l: t('demo_vil'), f: WORK.from, e: WORK.to, s: t('alloc') })
+      : t('none');
+  }
+  return t('unclear');
+}
+
+// ==================== HELPERS & UI PRIMITIVES ====================
+const fmt = (d) => { try { return new Date(d + 'T00:00:00').toLocaleDateString(LC(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
+const rs = (n) => '₹' + Number(n).toLocaleString(LC() === 'en-IN' || LC() === 'hi-IN' || LC() === 'te-IN' ? 'en-IN' : 'en-IN');
+const $ = (s) => document.querySelector(s);
+function toast(m) {
+  const e = $('#toast');
+  e.textContent = m;
+  e.style.display = 'block';
+  clearTimeout(toast.i);
+  toast.i = setTimeout(() => { e.style.display = 'none'; }, 3800);
+}
+const chip = (c, txt) => `<span class="chip ${c}">${esc(txt)}</span>`;
+const stCls = (s) => ({ P: 'ok', M: 'bad', N: 'wait' }[s] || 'info');
+const stTxt = (s) => t({ P: 'present', M: 'missing', N: 'pending' }[s] || 'na');
+const langSel = (id) => `<label class="fld" for="${id}">${esc(t('lang'))}</label><select id="${id}">${LANGS.map((l) => `<option value="${l[0]}" ${l[0] === lang ? 'selected' : ''}>${esc(l[1])}</option>`).join('')}</select>`;
+const hdr = (k, b = true) => `<div class="top">${b ? `<button data-go="home" aria-label="${esc(t('back'))}">←</button>` : ''}<h2>${esc(t(k))}</h2>${session ? `<span class="pill-role">${esc(t('r_' + session.role))}</span>` : ''}</div><div class="demo">${esc(t('demo'))}</div>`;
+
+function roleCards() {
+  const base = [
+    ['sched', '📅'], ['att', '✅'], ['days', '🗓️'], ['wage', '💰'],
+    ['pay', '🏦'], ['reg', '📝'], ['track', '🔎'], ['ai', '🎙️'],
+    ['prof', '👤'], ['set', '⚙️']
+  ];
+  if (session && session.role === 'mate') base.unshift(['mate', '📋']);
+  if (session && session.role === 'officer') base.unshift(['officer', '🏛️']);
+  if (session && session.role === 'admin') base.unshift(['admin', '🛡️'], ['officer', '🏛️'], ['mate', '📋']);
+  return base;
+}
+
+const nav = () => {
+  const items = [['home', '🏠'], ['att', '✅'], ['ai', '🎙️'], ['track', '🔎'], ['prof', '👤']];
+  return `<nav class="nav" aria-label="Primary">${items.map(([k, i]) => `<button class="${screen === k ? 'on' : ''}" data-go="${k}" ${screen === k ? 'aria-current="page"' : ''}><span>${i}</span>${esc(t(k))}</button>`).join('')}</nav>`;
+};
+
+let C = { cat: 0, txt: '', autoHint: false, step: 'form' };
+let chat = LS.g('us_chat', []);
+let showPw = false;
+let listening = null;
+
+// ==================== ONBOARDING (R5.4) ====================
+function onboardingModal() {
+  if (!session || obStep < 0 || obStep > 3) return '';
+  const steps = [
+    ['ob1t', 'ob1b', '🎙️'],
+    ['ob2t', 'ob2b', '📅'],
+    ['ob3t', 'ob3b', '💰'],
+    ['ob4t', 'ob4b', '📝']
+  ];
+  const [tk, bk, icon] = steps[obStep];
+  return `<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="ob-h">
+    <div class="modal">
+      <div style="text-align:center;font-size:40px">${icon}</div>
+      <h2 id="ob-h" style="text-align:center">${esc(t('obTitle'))} — ${esc(t(tk))}</h2>
+      <p style="text-align:center">${esc(t(bk))}</p>
+      <div class="small" style="text-align:center;margin-bottom:8px">${obStep + 1} / 4</div>
+      <button class="btn s sm" data-act="ob_say">🔊 ${esc(t('obListen'))}</button>
+      <div class="grid">
+        ${obStep > 0 ? `<button class="btn s" data-act="ob_prev">${esc(t('obPrev'))}</button>` : `<button class="btn s" data-act="ob_skip">${esc(t('obSkip'))}</button>`}
+        ${obStep < 3 ? `<button class="btn" data-act="ob_next">${esc(t('obNext'))}</button>` : `<button class="btn" data-act="ob_done">${esc(t('obDone'))}</button>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ==================== SCREENS ====================
+const S = {
+  login: () => {
+    const roles = ['worker', 'mate', 'officer', 'admin'];
+    return `<div style="text-align:center;margin-top:6px">
+      <div style="font-size:54px" aria-hidden="true">🌾</div>
+      <h1 style="color:var(--g)">${esc(t('app'))}</h1>
+      <p class="small">${esc(t('wel'))}</p>
+    </div>
+    <div class="demo">${esc(t('demo'))}</div>
+    ${langSel('lsel')}
+    <div class="card">
+      <div class="small" style="font-weight:700">${esc(t('roleLbl'))}</div>
+      <div class="grid4">${roles.map((r) => `<button type="button" class="role-btn ${selRole === r ? 'sel' : ''}" data-role="${r}">${esc(t('r_' + r))}</button>`).join('')}</div>
+      <button type="button" class="btn s sm" data-act="fillmob">${esc(t('fillMob'))}</button>
+      <label class="fld" for="mob">${esc(t('mob'))}</label>
+      <input id="mob" inputmode="numeric" maxlength="10" autocomplete="off" value="${esc((ACCOUNTS.find((a) => a.role === selRole) || ACCOUNTS[0]).mobile)}">
+      <label class="fld" for="pw">${esc(t('pw'))}</label>
+      <div class="pw-wrap">
+        <input id="pw" type="${showPw ? 'text' : 'password'}" autocomplete="current-password">
+        <button type="button" class="btn s pw-tog" data-act="tog">${esc(showPw ? t('hide') : t('show'))}</button>
+      </div>
+      <div id="err" class="err" role="alert"></div>
+      <button type="button" class="btn" data-act="login">${esc(t('login'))}</button>
+      <div class="small">${esc(t('pwHint'))}</div>
+    </div>
+    ${lang !== 'en' && !T[lang] ? `<div class="small">${esc(fill(t('langFallback'), { l: LNAME(), lc: LC() }))}</div>` : ''}`;
+  },
+
+  home: () => {
+    const c = cnt();
+    const payable = c.p * RATE;
+    const dp = predictDelay(payable, PAY_META);
+    const pref = LS.g('us_pref', { speak: true, notif: true });
+    const dynamicNotifs = getNotifs();
+    return `<div class="top"><h2 style="flex:1">${esc(t('wel'))}, ${esc(session ? t(ACCOUNTS.find((a) => a.role === session.role).nameKey) : t('demo_wname'))}</h2><span class="pill-role">${esc(t('r_' + session.role))}</span></div>
+    <div class="demo">${esc(t('demo'))}</div>
+    <button type="button" class="mic" data-act="homemic" aria-label="${esc(t('mic'))}">🎤</button>
+    <div style="text-align:center;font-weight:700;margin-bottom:6px">${esc(t('mic'))}</div>
+    <div class="card"><b>${esc(t('up'))}</b><br>${WORK.alloc ? `${esc(t('wname'))} · ${esc(fmt(WORK.date))} · ${esc(WORK.from)}–${esc(WORK.to)}` : esc(t('none'))}</div>
+    <div class="grid">
+      <div class="card"><div class="small">${esc(t('left100'))}</div><div class="big">${c.left}</div></div>
+      <div class="card"><div class="small">${esc(t('exp'))}</div><div class="big">${esc(rs(payable))}</div></div>
+    </div>
+    <div class="card">
+      <div class="row"><span>${esc(t('pstat'))}</span>${chip(dp.delayed ? 'bad' : 'wait', t(PAY_META.status))}</div>
+      <div class="row"><span>${esc(dp.delayed ? t('delayedFlag') : t('onTimeFlag'))}</span><b>${esc(rs(dp.compensation))}</b></div>
+      <span class="small">${esc(t('nopaid'))}</span>
+    </div>
+    <div class="grid">${roleCards().map(([k, i]) => `<button type="button" class="tile" data-go="${k}"><span aria-hidden="true">${i}</span>${esc(t(k))}</button>`).join('')}</div>
+    ${pref.notif ? `<div class="card"><b>🔔 ${esc(t('notif'))}</b>
+      ${dynamicNotifs.map((n) => `<div class="row"><span>${esc(n.x)}</span><span class="small">${esc(n.d)}</span></div>`).join('')}
+      ${['n1', 'n2', 'n3'].map((k) => `<div class="row">${esc(t(k))}</div>`).join('')}
+    </div>` : ''}`;
+  },
+
+  sched: () => {
+    const p = getProfile();
+    const demands = getDemands();
+    return hdr('sched') +
+      `<div class="card"><h3>${esc(t('up'))}</h3>${WORK.alloc ? `
+        <div class="row"><span>${esc(t('work'))}</span><b>${esc(t('wname'))}</b></div>
+        <div class="row"><span>${esc(t('date'))}</span><b>${esc(fmt(WORK.date))}</b></div>
+        <div class="row"><span>${esc(t('loc'))}</span><b>${esc(t('demo_vil'))}</b></div>
+        <div class="row"><span>${esc(t('time'))}</span><b>${esc(WORK.from)} – ${esc(WORK.to)}</b></div>
+        <div class="row"><span>${esc(t('stat'))}</span>${chip('ok', t('alloc'))}</div>` : esc(t('none'))}</div>
+      <div class="card"><h3>${esc(t('jcReg'))}</h3>
+        <label class="fld" for="jc_in">${esc(t('jc'))}</label>
+        <input id="jc_in" maxlength="20" value="${esc(p.card)}">
+        <button type="button" class="btn s" data-act="savejc">${esc(t('jcSave'))}</button>
+      </div>
+      <div class="card"><h3>${esc(t('demand'))}</h3>
+        <label class="fld" for="wd_date">${esc(t('startDate'))}</label>
+        <input id="wd_date" type="date" value="2026-12-23">
+        <label class="fld" for="wd_days">${esc(t('numDays'))}</label>
+        <input id="wd_days" type="number" min="1" max="14" value="7">
+        <button type="button" class="btn" data-act="demand">${esc(t('demandBtn'))}</button>
+      </div>
+      ${demands.length ? `<div class="card"><h3>${esc(t('hist'))}</h3>${demands.map((d) => `<div class="row"><span><b>${esc(d.id)}</b> · ${esc(fmt(d.date))} (${esc(d.days)}d)</span>${chip('info', t('demanded'))}</div>`).join('')}</div>` : ''}`;
+  },
+
+  att: () => {
+    const c = cnt();
+    return hdr('att') +
+      `<div class="card">
+        <div class="row"><span>${esc(t('total'))}</span><b>${c.p}</b></div>
+        <div class="row"><span>${esc(t('missing'))}</span><b>${c.m}</b></div>
+        <div class="row"><span>${esc(t('pending'))}</span><b>${c.n}</b></div>
+      </div>
+      <div class="card">${uniq().map(([d, s]) => `<div class="row"><span>${esc(fmt(d))}</span>${chip(stCls(s), stTxt(s))}</div>${s === 'M' ? `<button type="button" class="btn s sm" data-act="attc">${esc(t('complain'))}</button>` : ''}`).join('')}</div>`;
+  },
+
+  days: () => {
+    const c = cnt();
+    return hdr('days') +
+      `<div class="card">
+        <div class="row"><span>${esc(t('total'))}</span><b class="big">${c.p}</b></div>
+        <div class="row"><span>${esc(t('month'))}</span><b>${c.mo}</b></div>
+        <div class="row"><span>${esc(t('fy'))}</span><b>${c.fy}</b></div>
+        <div class="row"><span>${esc(t('left100'))}</span><b>${c.left}</b></div>
+      </div>
+      <div class="card">${uniq().filter((x) => x[1] === 'P').map((x) => `<div class="row"><span>${esc(fmt(x[0]))}</span>${chip('ok', t('present'))}</div>`).join('')}</div>`;
+  },
+
+  wage: () => {
+    const c = cnt();
+    const payable = c.p * RATE;
+    const dp = predictDelay(payable, PAY_META);
+    return hdr('wage') +
+      `<div class="card">
+        <div class="row"><span>${esc(t('days'))}</span><b>${c.p}</b></div>
+        <div class="row"><span>${esc(t('rate'))}</span><b>${esc(rs(RATE))}</b></div>
+        <div class="row"><span>${esc(t('exp'))}</span><b class="big">${esc(rs(payable))}</b></div>
+        <div class="small">${esc(t('calc'))}: ${c.p} × ${esc(rs(RATE))} = ${esc(rs(payable))}</div>
+        <div class="row"><span>${esc(t('pstat'))}</span>${chip(dp.delayed ? 'bad' : 'wait', t(PAY_META.status))}</div>
+        <div class="row"><span>${esc(t('compAmt'))}</span><b>${esc(rs(dp.compensation))}</b></div>
+      </div>`;
+  },
+
+  pay: () => {
+    const c = cnt();
+    const payable = c.p * RATE;
+    const dp = predictDelay(payable, PAY_META);
+    const rCls = dp.risk === 'high' ? 'bad' : dp.risk === 'med' ? 'wait' : 'ok';
+    const rKey = dp.risk === 'high' ? 'riskHigh' : dp.risk === 'med' ? 'riskMed' : 'riskLow';
+    return hdr('pay') +
+      `<div class="card">
+        <div class="row"><span>${esc(t('exp'))}</span><b class="big">${esc(rs(payable))}</b></div>
+        <div class="row"><span>${esc(t('stat'))}</span>${chip(dp.delayed ? 'bad' : 'wait', t(PAY_META.status))}</div>
+        <div class="row"><span>${esc(t('mrClose'))}</span><b>${esc(fmt(PAY_META.mrClosed))}</b></div>
+        <div class="row"><span>${esc(t('daysSince'))}</span><b>${dp.elapsed}</b></div>
+        <div class="row"><span>${esc(t('pdate'))}</span><b>${esc(t('na'))}</b></div>
+        <div class="row"><span>${esc(t('txn'))}</span><b>${esc(t('na'))}</b></div>
+        <div class="demo">${esc(t('nopaid'))}</div>
+      </div>
+      <div class="card">
+        <h3>${esc(t('delayPred'))}</h3>
+        <div class="row"><span>${esc(dp.delayed ? t('delayedFlag') : t('onTimeFlag'))}</span>${chip(rCls, t(rKey))}</div>
+        <div class="row"><span>${esc(t('ftoStage'))}</span><b>${esc(t(PAY_META.ftoStage))}</b></div>
+        ${dp.reasons.map((r) => `<div class="small">• ${esc(r)}</div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>${esc(t('compTitle'))}</h3>
+        <div class="row"><span>${esc(t('delayDays'))}</span><b>${dp.delayDays}</b></div>
+        <div class="row"><span>${esc(t('compAmt'))}</span><b class="big">${esc(rs(dp.compensation))}</b></div>
+        <div class="small">${esc(t('compFormula'))}: ${esc(rs(payable))} × 0.05% × ${dp.delayDays}</div>
+      </div>`;
+  },
+
+  reg: () => {
+    if (C.step === 'done') {
+      const r = getComps()[0];
+      return hdr('reg') +
+        `<div class="card">
+          <h2>✅ ${esc(t('ok'))}</h2>
+          <div class="row"><span>${esc(t('cid'))}</span><b>${esc(r.id)}</b></div>
+          <div class="row"><span>${esc(t('cat'))}</span><b>${esc(t('c' + r.cat))}</b></div>
+          <div class="row"><span>${esc(t('date'))}</span><b>${esc(fmt(r.date))}</b></div>
+          <div class="row"><span>${esc(t('stat'))}</span>${chip('info', t('q0'))}</div>
+          <p>${esc(compText(r))}</p>
+          <div class="demo">${esc(t('note'))}</div>
+        </div>
+        <button type="button" class="btn" data-go="track">${esc(t('track'))}</button>`;
+    }
+    if (C.step === 'review') {
+      return hdr('reg') +
+        `<div class="card">
+          <h2>${esc(t('review'))}</h2>
+          <div class="row"><span>${esc(t('cat'))}</span><b>${esc(t('c' + C.cat))}</b></div>
+          ${C.autoHint ? `<div class="small">${esc(t('autoCatMsg'))}</div>` : ''}
+          <p>${esc(C.txt)}</p>
+        </div>
+        <button type="button" class="btn" data-act="confirm">${esc(t('confirm'))}</button>
+        <button type="button" class="btn s" data-act="edit">${esc(t('edit'))}</button>`;
+    }
+    return hdr('reg') +
+      `<label class="fld" for="cat">${esc(t('cat'))}</label>
+      <select id="cat">${[0, 1, 2, 3, 4, 5].map((i) => `<option value="${i}" ${C.cat === i ? 'selected' : ''}>${esc(t('c' + i))}</option>`).join('')}</select>
+      <label class="fld" for="ctx">${esc(t('desc'))}</label>
+      <textarea id="ctx" rows="5" maxlength="500" placeholder="${esc(t('desc'))}">${esc(C.txt)}</textarea>
+      <button type="button" class="btn s" data-act="cmic">🎤 ${esc(t('mic'))}</button>
+      <button type="button" class="btn" data-act="review">${esc(t('review'))}</button>`;
+  },
+
+  track: () => hdr('track') + getComps().map((r) => {
+    const last = r.h[r.h.length - 1][0];
+    return `<div class="card">
+      <div class="row"><b>${esc(r.id)}</b>${chip(last === 'q3' ? 'ok' : last === 'q4' ? 'bad' : 'info', t(last))}</div>
+      <div><b>${esc(t('c' + r.cat))}</b></div>
+      <p>${esc(compText(r))}</p>
+      ${r.remark ? `<div class="small"><b>${esc(t('officerReply'))}:</b> ${esc(r.remark)}</div>` : ''}
+      <div class="small">${esc(t('date'))}: ${esc(fmt(r.date))}</div>
+      <b class="small">${esc(t('hist'))}</b>
+      ${r.h.map(([s, d]) => `<div class="small">• ${esc(t(s))} – ${esc(fmt(d))}</div>`).join('')}
+    </div>`;
+  }).join('') + `<div class="demo">${esc(t('note'))}</div>`,
+
+  ai: () => hdr('ai') +
+    `<div class="card" id="chat" aria-live="polite" style="max-height:34vh;overflow:auto">${chat.length ? chat.map((m) => `<div class="msg ${m.r === 'u' ? 'u' : 'a'}">${esc(m.x)}</div>`).join('') : `<div class="small">${esc(t('hello'))}</div>`}</div>
+    <div id="state" aria-live="polite" style="text-align:center;font-weight:700;color:var(--g);min-height:22px"></div>
+    <button type="button" class="mic" id="micb" data-act="mic" aria-label="${esc(t('mic'))}">🎤</button>
+    <div class="grid">
+      <button type="button" class="btn s sm" data-act="replay">🔊 ${esc(t('speak'))}</button>
+      <button type="button" class="btn s sm" data-act="stopa">⏹ ${esc(t('stop'))}</button>
+    </div>
+    <label class="fld" for="q">${esc(t('typeq'))}</label>
+    <input id="q" maxlength="200" placeholder="${esc(t('typeq'))}">
+    <button type="button" class="btn" data-act="ask">${esc(t('send'))}</button>
+    <button type="button" class="btn s sm" data-act="clr">🗑 ${esc(t('clear'))}</button>`,
+
+  prof: () => {
+    const p = getProfile();
+    const rows = [
+      ['vname', t('demo_wname')], ['wid', p.id], ['jc', p.card],
+      ['mob', p.mobile], ['roleLbl', t('r_' + session.role)],
+      ['vil', t('demo_vil')], ['dist', t('demo_dist')], ['st', t('demo_st')]
+    ];
+    return hdr('prof') + `<div class="card">${rows.map(([k, v]) => `<div class="row"><span>${esc(t(k))}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
+  },
+
+  set: () => {
+    const pref = LS.g('us_pref', { speak: true, notif: true });
+    return hdr('set') +
+      `<div class="card">${langSel('lsel')}
+        <label class="fld" for="thsel">${esc(t('themeLbl'))}</label>
+        <select id="thsel">
+          <option value="auto" ${theme === 'auto' ? 'selected' : ''}>${esc(t('thAuto'))}</option>
+          <option value="light" ${theme === 'light' ? 'selected' : ''}>${esc(t('thLight'))}</option>
+          <option value="dark" ${theme === 'dark' ? 'selected' : ''}>${esc(t('thDark'))}</option>
+        </select>
+      </div>
+      <div class="card"><b>${esc(t('vp'))}</b>
+        <label class="row"><span>${esc(t('autospeak'))}</span><input type="checkbox" style="width:24px" id="p1" ${pref.speak ? 'checked' : ''}></label>
+        <label class="row"><span>${esc(t('notif'))}</span><input type="checkbox" style="width:24px" id="p2" ${pref.notif ? 'checked' : ''}></label>
+      </div>
+      <button type="button" class="btn s" data-act="replayob">📘 ${esc(t('replayOb'))}</button>
+      <button type="button" class="btn d" data-act="logout">${esc(t('logout'))}</button>`;
+  },
+
+  mate: () => {
+    if (!session || !['mate', 'admin'].includes(session.role)) {
+      return hdr('mate') + `<div class="card"><div class="err">${esc(t('deny403'))}</div></div>`;
+    }
+    return hdr('mate') +
+      `<div class="card"><h3>${esc(t('demo_wname'))} (W001)</h3>
+        <label class="fld" for="m_date">${esc(t('date'))}</label>
+        <input id="m_date" type="date" value="2026-12-20">
+        <label class="fld" for="m_stat">${esc(t('stat'))}</label>
+        <select id="m_stat">
+          <option value="P">${esc(t('present'))}</option>
+          <option value="M">${esc(t('missing'))}</option>
+          <option value="N">${esc(t('pending'))}</option>
+        </select>
+        <button type="button" class="btn" data-act="saveatt">${esc(t('saveAtt'))}</button>
+      </div>
+      <div class="card">${uniq().slice(0, 8).map(([d, s]) => `<div class="row"><span>${esc(fmt(d))}</span>${chip(stCls(s), stTxt(s))}</div>`).join('')}</div>`;
+  },
+
+  officer: () => {
+    if (!session || !['officer', 'admin'].includes(session.role)) {
+      return hdr('officer') + `<div class="card"><div class="err">${esc(t('deny403'))}</div></div>`;
+    }
+    const vil = getVillage();
+    return hdr('officer') +
+      `<div class="card"><h3>${esc(t('vilTitle'))}</h3>
+        ${vil.map((w) => `<div class="row"><span><b>${esc(w.id)}</b> ${esc(w.name)} (${w.days}d)</span>${chip(w.status === 'p3' ? 'ok' : w.status === 'p4' ? 'bad' : 'wait', t(w.status))}</div>`).join('')}
+        <label class="fld" for="vil_json">${esc(t('importVil'))}</label>
+        <textarea id="vil_json" rows="3" placeholder='[{"id":"W006","card":"AP-006","name":"Ravi","days":9,"mrClosed":"2026-12-05","status":"p1","ftoStage":"fto1"}]'></textarea>
+        <button type="button" class="btn s sm" data-act="impvil">${esc(t('importVil'))}</button>
+      </div>` +
+      getComps().map((r) => {
+        const last = r.h[r.h.length - 1][0];
+        return `<div class="card">
+          <div class="row"><b>${esc(r.id)}</b>${chip(last === 'q3' ? 'ok' : 'info', t(last))}</div>
+          <div class="small">${esc(t('c' + r.cat))}</div>
+          <p>${esc(compText(r))}</p>
+          <label class="fld" for="os_${esc(r.id)}">${esc(t('stat'))}</label>
+          <select id="os_${esc(r.id)}">${['q0', 'q1', 'q2', 'q3', 'q4'].map((q) => `<option value="${q}" ${q === last ? 'selected' : ''}>${esc(t(q))}</option>`).join('')}</select>
+          <label class="fld" for="or_${esc(r.id)}">${esc(t('officerReply'))}</label>
+          <input id="or_${esc(r.id)}" maxlength="200" value="${esc(r.remark || '')}">
+          <button type="button" class="btn sm" data-act="oupd" data-cid="${esc(r.id)}">${esc(t('updateStatus'))}</button>
+        </div>`;
+      }).join('');
+  },
+
+  admin: () => {
+    if (!session || session.role !== 'admin') {
+      return hdr('admin') + `<div class="card"><div class="err">${esc(t('deny403'))}</div></div>`;
+    }
+    const logs = getAudit();
+    return hdr('admin') +
+      `<div class="card"><h3>${esc(t('auditTitle'))}</h3>
+        ${logs.length ? logs.map((l) => `<div class="row"><span><b>${esc(l.action)}</b> · ${esc(l.role)} (${esc(l.user)})</span>${chip(l.status.includes('403') || l.status.includes('RATE') ? 'bad' : 'ok', l.status)}<div class="small" style="width:100%">${esc(l.time)}</div></div>`).join('') : `<div class="small">${esc(t('noAudit'))}</div>`}
+      </div>`;
+  }
+};
+
+// ==================== RENDER ====================
+function applyTheme() {
+  if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', theme);
+}
+
+function go(s) {
+  screen = s;
+  render();
+}
+
+function render() {
+  applyTheme();
+  document.documentElement.lang = lang;
+  $('#app').innerHTML = (S[screen] ? S[screen]() : S.home()) + (screen === 'login' ? '' : nav()) + onboardingModal();
+  if (screen === 'ai') {
+    const ch = $('#chat');
+    if (ch) ch.scrollTop = ch.scrollHeight;
+  }
+}
+
+// ==================== SPEECH (STT & TTS) ====================
+if (window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+}
+
+const micMsg = (e) => ({
+  'not-allowed': t('mic_block'),
+  'service-not-allowed': t('mic_block'),
+  'audio-capture': t('mic_none'),
+  'no-speech': t('mic_silent'),
+  'network': t('mic_net')
+}[e] || t('micerr'));
+
+function listen(cb) {
+  if (listening) { try { listening.stop(); } catch (e) {} return; }
+  if (!window.isSecureContext) return toast(t('mic_https'));
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast(t('nospeech'));
+  const r = new SR();
+  r.lang = LC();
+  r.interimResults = false;
+  listening = r;
+  const b = $('#micb') || $('.mic');
+  if (b) b.classList.add('on');
+  const st = $('#state');
+  if (st) st.textContent = t('listening');
+  r.onresult = (ev) => cb(ev.results[0][0].transcript);
+  r.onerror = (ev) => toast(micMsg(ev.error));
+  r.onend = () => {
+    listening = null;
+    if (b) b.classList.remove('on');
+    if (st) st.textContent = '';
+  };
+  try { r.start(); } catch (e) { listening = null; toast(t('micerr')); }
+}
+
+function say(x) {
+  if (!window.speechSynthesis) return toast(t('nospeech'));
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(x);
+    u.lang = LC();
+    const v = speechSynthesis.getVoices().find((vx) => vx.lang.replace('_', '-').startsWith(lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {
+    toast(t('nospeech'));
+  }
+}
+
+function ask(q) {
+  q = String(q || '').trim().slice(0, 200);
+  if (!q) return;
+  if (!rateLimit('ai_ask', 12, 30000)) return;
+  chat.push({ r: 'u', x: q });
+  render();
+  const st = $('#state');
+  if (st) st.textContent = t('thinking');
+  setTimeout(() => {
+    const a = answer(q);
+    chat.push({ r: 'a', x: a });
+    LS.s('us_chat', chat.slice(-40));
+    render();
+    if (LS.g('us_pref', { speak: true }).speak) say(a);
+  }, 250);
+}
+
+// ==================== EVENTS ====================
+document.addEventListener('click', (e) => {
+  const rb = e.target.closest('[data-role]');
+  if (rb) {
+    selRole = rb.dataset.role;
+    render();
+    return;
+  }
+  const el = e.target.closest('[data-go],[data-act]');
+  if (!el) return;
+  if (el.dataset.go) {
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch (err) {}
+    return go(el.dataset.go);
+  }
+  const a = el.dataset.act;
+  if (a === 'tog') {
+    const pw = $('#pw').value, mob = $('#mob').value;
+    showPw = !showPw;
+    render();
+    $('#pw').value = pw;
+    $('#mob').value = mob;
+  }
+  if (a === 'fillmob') {
+    const acc = ACCOUNTS.find((x) => x.role === selRole) || ACCOUNTS[0];
+    $('#mob').value = acc.mobile;
+  }
+  if (a === 'login') {
+    if (!rateLimit('login', 6, 30000)) return;
+    const m = $('#mob').value.trim();
+    const p = $('#pw').value;
+    const er = $('#err');
+    if (!/^\d{10}$/.test(m) || !p) { er.textContent = t('need'); return; }
+    const digest = sha256Hex(DEMO_SALT + p);
+    const acc = ACCOUNTS.find((x) => x.mobile === m && x.hash === digest);
+    if (!acc) {
+      logAudit('guest', 'login_failed:' + m, 'FAIL');
+      er.textContent = t('bad');
+      return;
+    }
+    session = { role: acc.role, mobile: acc.mobile };
+    LS.s('us_session', session);
+    logAudit(acc.role, 'login_success', 'OK');
+    obStep = LS.g('us_ob_done', false) ? -1 : 0;
+    go('home');
+  }
+  if (a === 'logout') {
+    logAudit(session ? session.role : 'guest', 'logout', 'OK');
+    session = null;
+    LS.s('us_session', null);
+    go('login');
+  }
+  if (a === 'homemic') {
+    go('ai');
+    listen(ask);
+  }
+  if (a === 'mic') listen(ask);
+  if (a === 'ask') ask($('#q').value);
+  if (a === 'replay') {
+    const last = chat.filter((m) => m.r === 'a').slice(-1)[0];
+    last ? say(last.x) : toast(t('hello'));
+  }
+  if (a === 'stopa') { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (err) {} }
+  if (a === 'clr') { chat = []; LS.s('us_chat', chat); render(); }
+  if (a === 'savejc') {
+    const v = $('#jc_in').value.trim().toUpperCase();
+    if (!/^[A-Z]{2,4}-\d{2,6}$/.test(v)) return toast(t('jcBad'));
+    const prof = getProfile();
+    prof.card = v;
+    LS.s('us_prof', prof);
+    logAudit(session.role, 'jobcard_update:' + v, 'OK');
+    toast(t('jcOk'));
+    render();
+  }
+  if (a === 'demand') {
+    const dt = $('#wd_date').value;
+    const nd = Math.max(1, Math.min(14, parseInt($('#wd_days').value, 10) || 1));
+    if (!dt) return;
+    const id = 'WD-' + Date.now().toString().slice(-6);
+    const list = getDemands();
+    list.unshift({ id, date: dt, days: nd });
+    LS.s('us_demands', list);
+    logAudit(session.role, 'work_demand:' + id, 'OK');
+    toast(t('demandOk') + ': ' + id);
+    render();
+  }
+  if (a === 'attc') { C = { cat: 0, txt: '', autoHint: false, step: 'form' }; go('reg'); }
+  if (a === 'cmic') {
+    listen((x) => {
+      const box = $('#ctx');
+      box.value = (box.value + ' ' + x).trim().slice(0, 500);
+      const sug = autoCategorize(box.value);
+      $('#cat').value = String(sug);
+      C.autoHint = true;
+    });
+  }
+  if (a === 'review') {
+    const txt = $('#ctx').value.trim().slice(0, 500);
+    if (!txt) return toast(t('nodesc'));
+    const chosen = parseInt($('#cat').value, 10);
+    const sug = autoCategorize(txt);
+    C = { cat: Number.isNaN(chosen) ? sug : (chosen === 0 && sug !== 0 ? sug : chosen), txt, autoHint: sug !== 5, step: 'review' };
+    render();
+  }
+  if (a === 'edit') { C.step = 'form'; render(); }
+  if (a === 'confirm') {
+    const id = 'UC-' + Date.now().toString().slice(-5) + Math.floor(Math.random() * 90 + 10);
+    const d = new Date().toISOString().slice(0, 10);
+    const list = [{ id, cat: C.cat, txt: C.txt, txtKey: '', date: d, remark: '', h: [['q0', d]] }, ...getComps()];
+    LS.s('us_comps', list);
+    pushNotif(fill(t('n_new'), { id, c: t('c' + C.cat) }));
+    logAudit(session.role, 'complaint_created:' + id, 'OK');
+    C.step = 'done';
+    render();
+  }
+  if (a === 'saveatt') {
+    if (!requireRole(['mate', 'admin'], 'attendance_record')) return;
+    const d = $('#m_date').value;
+    const st = $('#m_stat').value;
+    if (!d) return;
+    const att = getAtt().filter((x) => x[0] !== d);
+    att.push([d, st]);
+    LS.s('us_att', att);
+    logAudit(session.role, 'attendance_mark:' + d + '=' + st, 'OK');
+    toast(fill(t('attSaved'), { w: 'W001', d }));
+    render();
+  }
+  if (a === 'impvil') {
+    if (!requireRole(['officer', 'admin'], 'village_import')) return;
+    try {
+      const parsed = JSON.parse($('#vil_json').value.trim());
+      if (!Array.isArray(parsed) || !parsed.length) throw new Error('bad');
+      const cur = getVillage();
+      const merged = [...parsed.filter((x) => x && x.id && x.name), ...cur];
+      LS.s('us_vil', merged.slice(0, 50));
+      logAudit(session.role, 'village_import:' + parsed.length, 'OK');
+      toast(fill(t('importOk'), { n: parsed.length }));
+      render();
+    } catch (err) {
+      toast(t('importBad'));
+    }
+  }
+  if (a === 'oupd') {
+    if (!requireRole(['officer', 'admin'], 'complaint_update')) return;
+    const cid = el.dataset.cid;
+    const nq = $('#os_' + cid).value;
+    const rem = ($('#or_' + cid).value || '').trim().slice(0, 200);
+    const comps = getComps();
+    const target = comps.find((c) => c.id === cid);
+    if (!target) return;
+    const d = new Date().toISOString().slice(0, 10);
+    if (target.h[target.h.length - 1][0] !== nq) target.h.push([nq, d]);
+    target.remark = rem;
+    LS.s('us_comps', comps);
+    pushNotif(fill(t('n_upd'), { id: cid, s: t(nq), m: rem || t(nq) }));
+    logAudit(session.role, 'complaint_update:' + cid + '=' + nq, 'OK');
+    toast(t('statusUpdated'));
+    render();
+  }
+  if (a === 'ob_next') { obStep = Math.min(3, obStep + 1); render(); }
+  if (a === 'ob_prev') { obStep = Math.max(0, obStep - 1); render(); }
+  if (a === 'ob_skip' || a === 'ob_done') { obStep = -1; LS.s('us_ob_done', true); render(); }
+  if (a === 'ob_say') {
+    const keys = [['ob1t', 'ob1b'], ['ob2t', 'ob2b'], ['ob3t', 'ob3b'], ['ob4t', 'ob4b']][obStep];
+    if (keys) say(t(keys[0]) + '. ' + t(keys[1]));
+  }
+  if (a === 'replayob') { obStep = 0; go('home'); }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'lsel') { lang = e.target.value; LS.s('us_lang', lang); render(); }
+  if (e.target.id === 'thsel') { theme = e.target.value; LS.s('us_theme', theme); render(); }
+  if (e.target.id === 'p1' || e.target.id === 'p2') {
+    LS.s('us_pref', { speak: $('#p1').checked, notif: $('#p2').checked });
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'q') ask(e.target.value);
+});
+
+// ==================== SERVICE WORKER (offline 2G cache) ====================
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+render();
+</script>
+</body>
+</html>
