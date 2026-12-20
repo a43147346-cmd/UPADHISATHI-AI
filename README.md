@@ -4,7 +4,7 @@ UPADHISATHI AI is an AI-powered employment and career companion built as a light
 **UPADHISATHI AI** is an AI-powered employment and career companion built as a lightweight Progressive Web App (PWA). It helps job seekers discover opportunities, match skills, and access career guidance from any device.
 
 ## Live Demo
-🔗 [Launch UPADHISATHI AI](https://a43147346-cmd.github.io/UPADHISATHI-AI/)
+https://website-d4cfc1.netlify.app
 
 ## Features
 - **Lightweight PWA:** Installable on mobile and desktop with offline support (`sw.js`, `manifest.json`).
